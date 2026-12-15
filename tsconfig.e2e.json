@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": { "paths": { "@deck.gl/google-maps": ["./src/e2e-shim/google-maps-overlay.ts"] } }
+}

@@ -1,0 +1,66 @@
+<div class="map" #mapEl></div>
+
+@if (error(); as e) {
+  <div class="banner">{{ e }}</div>
+}
+
+<header class="status-bar">
+  @for (s of statusMeta; track s.key) {
+    <button
+      type="button"
+      class="status-item"
+      [class.active]="status() === s.key"
+      [style.--c]="s.color"
+      (click)="setStatus(s.key)"
+    >
+      <span class="count">{{ counts()[s.key] }}#1</span>
+      <span class="label">{{ s.label }}</span>
+    </button>
+  }
+</header>
+
+<aside class="tools">
+  <label class="tool">
+    <input type="checkbox" [checked]="clusterOn()" (change)="clusterOn.set(!clusterOn())" />
+    Cluster
+  </label>
+  <label class="tool">
+    <input type="checkbox" [checked]="labelsOn()" (change)="labelsOn.set(!labelsOn())" />
+    Reg. No. label
+  </label>
+  <label class="tool">
+    <input type="checkbox" [checked]="live()" (change)="live.set(!live())" />
+    Live refresh (5s)
+  </label>
+  <div class="tool count-picker">
+    <span>Vehicles</span>
+    <div class="chips">
+      @for (n of countOptions; track n) {
+        <button type="button" [class.active]="vehicleCount() === n" (click)="setCount(n)">{{ n }}#2</button>
+      }
+    </div>
+  </div>
+  <div class="hint">Label tab zoom ≥ 9 par dikhta hai. Cluster par click karo to expand hoga.</div>
+</aside>
+
+@if (popup(); as v) {
+  <section class="popup">
+    <div class="popup-head" [style.--c]="'var(--st-' + v.status + ')'">
+      <div>
+        <div class="reg">{{ v.registration_number }}</div>
+        <div class="vin">{{ v.vin }}</div>
+      </div>
+      <button type="button" class="close" (click)="closePopup()" aria-label="Close">✕</button>
+    </div>
+    <dl class="popup-body">
+      <dt>Status</dt>
+      <dd class="badge" [class]="v.status">{{ v.status }}</dd>
+      <dt>Speed</dt>
+      <dd>{{ v.speed }} Km/Hr</dd>
+      <dt>Heading</dt>
+      <dd>{{ v.gpsCourseInDegrees | number: '1.0-0' }}°</dd>
+      <dt>Location</dt>
+      <dd>{{ v.gpsLatitude | number: '1.4-4' }}, {{ v.gpsLongitude | number: '1.4-4' }}</dd>
+    </dl>
+  </section>
+}
